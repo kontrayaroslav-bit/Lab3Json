@@ -1,0 +1,137 @@
+[
+  {
+    "id": 1,
+    "title": "Кобзар",
+    "author": "Тарас Шевченко",
+    "genre": "Поезія",
+    "year": 1840,
+    "pages": 114,
+    "isAvailable": true
+  },
+  {
+    "id": 2,
+    "title": "Тіні забутих предків",
+    "author": "Михайло Коцюбинський",
+    "genre": "Повість",
+    "year": 1911,
+    "pages": 160,
+    "isAvailable": true
+  },
+  {
+    "id": 3,
+    "title": "Лісова пісня",
+    "author": "Леся Українка",
+    "genre": "Драма",
+    "year": 1911,
+    "pages": 144,
+    "isAvailable": false
+  },
+  {
+    "id": 4,
+    "title": "Захар Беркут",
+    "author": "Іван Франко",
+    "genre": "Роман",
+    "year": 1883,
+    "pages": 256,
+    "isAvailable": true
+  },
+  {
+    "id": 5,
+    "title": "Майстер і Маргарита",
+    "author": "Михайло Булгаков",
+    "genre": "Роман",
+    "year": 1967,
+    "pages": 480,
+    "isAvailable": true
+  },
+  {
+    "id": 6,
+    "title": "1984",
+    "author": "Джордж Орвелл",
+    "genre": "Антиутопія",
+    "year": 1949,
+    "pages": 328,
+    "isAvailable": false
+  },
+  {
+    "id": 7,
+    "title": "Гобіт",
+    "author": "Дж. Р. Р. Толкін",
+    "genre": "Фентезі",
+    "year": 1937,
+    "pages": 310,
+    "isAvailable": true
+  },
+  {
+    "id": 8,
+    "title": "Дюна",
+    "author": "Френк Герберт",
+    "genre": "Наукова фантастика",
+    "year": 1965,
+    "pages": 612,
+    "isAvailable": true
+  },
+  {
+    "id": 9,
+    "title": "Чистий код",
+    "author": "Роберт Мартін",
+    "genre": "Програмування",
+    "year": 2008,
+    "pages": 464,
+    "isAvailable": true
+  },
+  {
+    "id": 10,
+    "title": "Шаблони проєктування",
+    "author": "Е. Гамма та ін.",
+    "genre": "Програмування",
+    "year": 1994,
+    "pages": 395,
+    "isAvailable": false
+  },
+  {
+    "id": 11,
+    "title": "CLR via C#",
+    "author": "Джеффрі Ріхтер",
+    "genre": "Програмування",
+    "year": 2012,
+    "pages": 896,
+    "isAvailable": true
+  },
+  {
+    "id": 12,
+    "title": "Коротка історія часу",
+    "author": "Стівен Гокінг",
+    "genre": "Науково-популярна",
+    "year": 1988,
+    "pages": 256,
+    "isAvailable": true
+  },
+  {
+    "id": 13,
+    "title": "Маленький принц",
+    "author": "Антуан де Сент-Екзюпері",
+    "genre": "Повість",
+    "year": 1943,
+    "pages": 96,
+    "isAvailable": true
+  },
+  {
+    "id": 14,
+    "title": "Перехресні стежки",
+    "author": "Іван Франко",
+    "genre": "Роман",
+    "year": 1900,
+    "pages": 288,
+    "isAvailable": false
+  },
+  {
+    "id": 15,
+    "title": "Місто",
+    "author": "Валер'ян Підмогильний",
+    "genre": "Роман",
+    "year": 1928,
+    "pages": 304,
+    "isAvailable": true
+  }
+]

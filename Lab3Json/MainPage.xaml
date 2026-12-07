@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Lab3Json.Models"
+             x:Class="Lab3Json.MainPage"
+             Title="Лабораторна робота №3 - JSON (Бібліотека книг)">
+
+    <ContentPage.MenuBarItems>
+        <MenuBarItem Text="Файл">
+            <MenuFlyoutItem Text="Відкрити JSON..." Clicked="OnOpenClicked" />
+            <MenuFlyoutItem Text="Відкрити приклад (books.json)" Clicked="OnOpenSampleClicked" />
+            <MenuFlyoutItem Text="Зберегти у файл" Clicked="OnSaveClicked" />
+            <MenuFlyoutItem Text="Вийти" Clicked="OnExitClicked" />
+        </MenuBarItem>
+        <MenuBarItem Text="Дані">
+            <MenuFlyoutItem Text="Додати" Clicked="OnAddClicked" />
+            <MenuFlyoutItem Text="Редагувати" Clicked="OnEditClicked" />
+            <MenuFlyoutItem Text="Видалити" Clicked="OnDeleteClicked" />
+        </MenuBarItem>
+        <MenuBarItem Text="Довідка">
+            <MenuFlyoutItem Text="Про програму" Clicked="OnAboutClicked" />
+        </MenuBarItem>
+    </ContentPage.MenuBarItems>
+
+    <Grid Padding="16" RowSpacing="8" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*">
+
+        <Label x:Name="FileLabel" Grid.Row="0" Text="Файл не вибрано" FontAttributes="Bold" />
+
+        <Grid Grid.Row="1" ColumnDefinitions="2*,*" ColumnSpacing="10">
+            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                <Label Text="Ключове слово (назва або автор)" />
+                <Entry x:Name="KeywordEntry" Placeholder="наприклад: франко" />
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                <Label Text="Жанр" />
+                <Picker x:Name="GenrePicker" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <HorizontalStackLayout Grid.Row="2" Spacing="12">
+            <VerticalStackLayout Spacing="4" WidthRequest="140">
+                <Label Text="Рік від" />
+                <Entry x:Name="YearFromEntry" Keyboard="Numeric" Placeholder="1900" />
+            </VerticalStackLayout>
+            <VerticalStackLayout Spacing="4" WidthRequest="140">
+                <Label Text="Рік до" />
+                <Entry x:Name="YearToEntry" Keyboard="Numeric" Placeholder="2020" />
+            </VerticalStackLayout>
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Лише в наявності" />
+                <Switch x:Name="AvailableSwitch" />
+            </VerticalStackLayout>
+        </HorizontalStackLayout>
+
+        <FlexLayout Grid.Row="3" Wrap="Wrap">
+            <Button Text="Відкрити JSON" Clicked="OnOpenClicked" Margin="0,0,8,8" />
+            <Button Text="Шукати" Clicked="OnSearchClicked" Margin="0,0,8,8" />
+            <Button Text="Clear" Clicked="OnClearClicked" Margin="0,0,8,8" />
+            <Button Text="Додати" Clicked="OnAddClicked" Margin="0,0,8,8" />
+            <Button Text="Редагувати" Clicked="OnEditClicked" Margin="0,0,8,8" />
+            <Button Text="Видалити" Clicked="OnDeleteClicked" Margin="0,0,8,8" />
+            <Button Text="Зберегти у файл" Clicked="OnSaveClicked" Margin="0,0,8,8" />
+            <Button Text="Вийти" Clicked="OnExitClicked" Margin="0,0,8,8" />
+        </FlexLayout>
+
+        <Label x:Name="StatusLabel" Grid.Row="4" Text="" />
+
+        <Grid Grid.Row="5" Padding="8,6" ColumnSpacing="6"
+              ColumnDefinitions="50,2*,2*,*,60,80,110"
+              BackgroundColor="{AppThemeBinding Light=#E8EEF7, Dark=#3A3A4A}">
+            <Label Grid.Column="0" Text="№" FontAttributes="Bold" />
+            <Label Grid.Column="1" Text="Назва" FontAttributes="Bold" />
+            <Label Grid.Column="2" Text="Автор" FontAttributes="Bold" />
+            <Label Grid.Column="3" Text="Жанр" FontAttributes="Bold" />
+            <Label Grid.Column="4" Text="Рік" FontAttributes="Bold" />
+            <Label Grid.Column="5" Text="Сторінок" FontAttributes="Bold" />
+            <Label Grid.Column="6" Text="В наявності" FontAttributes="Bold" />
+        </Grid>
+
+        <CollectionView x:Name="BookTable" Grid.Row="6" SelectionMode="Single"
+                        SelectionChanged="OnSelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Book">
+                    <Grid Padding="8,6" ColumnSpacing="6" RowDefinitions="Auto,1"
+                          ColumnDefinitions="50,2*,2*,*,60,80,110">
+                        <Label Grid.Row="0" Grid.Column="0" Text="{Binding Id}" />
+                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding Title}" />
+                        <Label Grid.Row="0" Grid.Column="2" Text="{Binding Author}" />
+                        <Label Grid.Row="0" Grid.Column="3" Text="{Binding Genre}" />
+                        <Label Grid.Row="0" Grid.Column="4" Text="{Binding Year}" />
+                        <Label Grid.Row="0" Grid.Column="5" Text="{Binding Pages}" />
+                        <Label Grid.Row="0" Grid.Column="6" Text="{Binding AvailableText}" />
+                        <BoxView Grid.Row="1" Grid.ColumnSpan="7" HeightRequest="1" Color="Gray" Opacity="0.4" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lab3Json.BookEditPage"
+             Title="Книга">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="10" MaximumWidthRequest="600">
+            <Label x:Name="HeaderLabel" FontSize="22" FontAttributes="Bold" />
+
+            <Label Text="Назва" />
+            <Entry x:Name="TitleEntry" />
+
+            <Label Text="Автор" />
+            <Entry x:Name="AuthorEntry" />
+
+            <Label Text="Жанр" />
+            <Entry x:Name="GenreEntry" />
+
+            <Label Text="Рік видання" />
+            <Entry x:Name="YearEntry" Keyboard="Numeric" />
+
+            <Label Text="Кількість сторінок" />
+            <Entry x:Name="PagesEntry" Keyboard="Numeric" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Label Text="Є в наявності" VerticalOptions="Center" />
+                <Switch x:Name="AvailableSwitch" />
+            </HorizontalStackLayout>
+
+            <Label x:Name="ErrorLabel" TextColor="Red" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Зберегти" Clicked="OnSaveClicked" />
+                <Button Text="Скасувати" Clicked="OnCancelClicked" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
